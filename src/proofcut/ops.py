@@ -16438,8 +16438,11 @@ def _stored_insets(project: Project) -> list[dict[str, Any]]:
                 record[f"{side}_ease"] = str(item.get(f"{side}_ease", ease))
             # Provenance for a measured `gain_db` (RECUT.md step 6), carried
             # through every rewrite or the next inset_add would drop it.
-            if isinstance(item.get("level"), dict):
-                record["level"] = dict(item["level"])
+            level = item.get("level")
+            if level is not None:
+                if not isinstance(level, dict) or level.get("kind") != "speech":
+                    raise ValueError("level is an object of kind 'speech'")
+                record["level"] = dict(level)
         except (KeyError, TypeError, ValueError) as exc:
             raise ProjectError(
                 f"{project.manifest_path} has an inset that is not "

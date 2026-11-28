@@ -504,3 +504,13 @@ def test_level_and_gain_together_are_refused(project: Project) -> None:
         ops.inset_add(project.root, "rec", "cut", RECT, event="playing", level="speech", gain_db=-3.0)
     with pytest.raises(ProjectError, match="level is 'speech'"):
         ops.inset_add(project.root, "rec", "cut", RECT, event="playing", level="loud")
+
+
+@pytest.mark.parametrize("level", ["speech", {}, {"kind": "loud"}])
+def test_a_stored_level_that_is_not_a_speech_record_is_refused(tmp_path: Path, level: object) -> None:
+    project = Project.create(tmp_path / "p")
+    manifest = project.read_manifest()
+    manifest["insets"] = [{"clip_id": "rec", "asset": "cut", "rect": [0, 0, 2, 2], "event": "playing", "level": level}]
+    project.write_manifest(manifest)
+    with pytest.raises(ProjectError, match="level is an object of kind 'speech'"):
+        ops.inset_ls(project.root)
