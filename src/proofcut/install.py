@@ -554,7 +554,7 @@ def _retry_wait(exc: urllib.error.HTTPError, attempt: int) -> float | None:
     try:
         wait = float(after) if after is not None else _RETRY_WAIT * attempt
     except ValueError:
-        wait = _RETRY_WAIT * attempt  # an HTTP-date; the doubling default is close enough
+        wait = _RETRY_WAIT * attempt  # an HTTP-date; the linear default is close enough
     return wait if wait <= _RETRY_WAIT_MAX else None
 
 

@@ -412,3 +412,13 @@ def test_level_speech_with_a_gain_another_level_or_several_assets_is_refused(pro
     with pytest.raises(ProjectError, match="levels one asset"):
         ops.sound_add(project.root, ["click", "tock"], "vo", every="key", level="speech")
     assert "sounds" not in project.read_manifest() or not project.read_manifest()["sounds"]
+
+
+@pytest.mark.parametrize("level", ["speech", {}, {"kind": "loud"}])
+def test_a_stored_level_that_is_not_a_speech_record_is_refused(tmp_path: Path, level: object) -> None:
+    project = Project.create(tmp_path / "p")
+    manifest = project.read_manifest()
+    manifest["sounds"] = [{"assets": ["a"], "clip_id": "vo", "event": "sent", "level": level}]
+    project.write_manifest(manifest)
+    with pytest.raises(ProjectError, match="level is an object of kind 'speech'"):
+        ops.sound_ls(project.root)

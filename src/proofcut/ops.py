@@ -4109,6 +4109,38 @@ def _resolve_resource(document: Path, root_attr: str | None, resource: str) -> P
     return (roots[0] / candidate).resolve()
 
 
+def _read_cut_document(
+    source: Path,
+) -> tuple[list[mlt.ImportedRange], float, dict[str, int], str | None]:
+    """`import_edit`'s reader, for either format.
+
+    Returns the ranges, the rate, the lengths the document declares apart from
+    its clips, and an MLT root's `root` attribute (None for OTIO).
+    """
+    if source.suffix.lower() in tl.OTIO_SUFFIXES:
+        try:
+            outside, rate = tl.read_outside(source)
+        except tl.TimelineError as exc:
+            raise ProjectError(f"{source.name}: {exc}") from exc
+        ranges = [mlt.ImportedRange(resource=r.resource, start=r.start, end=r.end) for r in outside]
+        return ranges, rate, {}, None  # OTIO states no length apart from its clips
+    try:
+        tree = ET.parse(source)
+    except ET.ParseError as exc:
+        raise ProjectError(f"{source.name} is not readable as XML: {exc}") from exc
+    root = tree.getroot()
+    if root.tag != "mlt":
+        raise ProjectError(
+            f"{source.name} has a <{root.tag}> root, not <mlt> — a .kdenlive project "
+            "is an MLT document, and this is not one"
+        )
+    try:
+        ranges, rate = mlt.read_ranges(root)
+    except mlt.MLTError as exc:
+        raise ProjectError(str(exc)) from exc
+    return ranges, rate, mlt.declared_length(root, rate), root.get("root")
+
+
 def import_edit(
     path: Path | str,
     document: Path | str,
@@ -4153,31 +4185,7 @@ def import_edit(
     source = Path(document).expanduser()
     if not source.is_file():
         raise ProjectError(f"no such edit document: {source}")
-    root_attr: str | None = None
-    if source.suffix.lower() in tl.OTIO_SUFFIXES:
-        try:
-            outside, rate = tl.read_outside(source)
-        except tl.TimelineError as exc:
-            raise ProjectError(f"{source.name}: {exc}") from exc
-        ranges = [mlt.ImportedRange(resource=r.resource, start=r.start, end=r.end) for r in outside]
-        declared: dict[str, int] = {}  # an OTIO document states no length apart from its clips
-    else:
-        try:
-            tree = ET.parse(source)
-        except ET.ParseError as exc:
-            raise ProjectError(f"{source.name} is not readable as XML: {exc}") from exc
-        root = tree.getroot()
-        if root.tag != "mlt":
-            raise ProjectError(
-                f"{source.name} has a <{root.tag}> root, not <mlt> — a .kdenlive project "
-                "is an MLT document, and this is not one"
-            )
-        root_attr = root.get("root")
-        try:
-            ranges, rate = mlt.read_ranges(root)
-        except mlt.MLTError as exc:
-            raise ProjectError(str(exc)) from exc
-        declared = mlt.declared_length(root, rate)
+    ranges, rate, declared, root_attr = _read_cut_document(source)
 
     resources = list(dict.fromkeys(r.resource for r in ranges if not r.silence))
     if clip_id is not None and len(resources) > 1:
@@ -17119,8 +17127,11 @@ def _stored_sounds(project: Project) -> list[dict[str, Any]]:
                     record[key] = kind(item[key])
             if item.get("ducks"):
                 record["ducks"] = True
-            if isinstance(item.get("level"), dict):
-                record["level"] = dict(item["level"])
+            level = item.get("level")
+            if level is not None:
+                if not isinstance(level, dict) or level.get("kind") != "speech":
+                    raise ValueError("level is an object of kind 'speech'")
+                record["level"] = dict(level)
         except (KeyError, TypeError, ValueError) as exc:
             raise ProjectError(
                 f"{project.manifest_path} has a sound that is not "

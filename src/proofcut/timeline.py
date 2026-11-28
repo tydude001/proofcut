@@ -891,7 +891,7 @@ def read_outside_ranges(timeline: otio.schema.Timeline) -> tuple[list[OutsideRan
                 f"({len(first)} clips against {len(other)}) — proofcut's timeline is one "
                 "track with A/V linked, so a multi-track edit is refused rather than half-read"
             )
-    return first, float(rate or 1.0)
+    return first, float(rate)
 
 
 def read_outside(path: Path | str) -> tuple[list[OutsideRange], float]:

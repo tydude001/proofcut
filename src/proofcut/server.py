@@ -32,7 +32,15 @@ import threading
 from collections.abc import Callable, Sequence
 from importlib import resources
 from pathlib import Path
-from typing import Annotated, Any, TypeVar, get_args, get_origin, get_type_hints
+from typing import (
+    Annotated,
+    Any,
+    Literal,
+    TypeVar,
+    get_args,
+    get_origin,
+    get_type_hints,
+)
 
 import anyio.from_thread
 import anyio.lowlevel
@@ -5718,7 +5726,7 @@ def inset_add(
     gain_db: float | None = None,
     mute: bool = False,
     position: int | None = None,
-    level: str | None = None,
+    level: Literal["speech"] | None = None,
     plan: bool = False,
 ) -> dict[str, Any]:
     """Draw a clip into a rectangle of the recording, following its camera — a render inside the app's preview.
@@ -5923,7 +5931,7 @@ def sound_add(
     src_in: float | None = None,
     src_out: float | None = None,
     ducks: bool = False,
-    level: str | None = None,
+    level: Literal["speech"] | None = None,
     plan: bool = False,
 ) -> dict[str, Any]:
     """Play a one-shot sound at a word, an event, or every event of one name.
