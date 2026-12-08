@@ -633,4 +633,4 @@ directory's `FONTS.md`.
 
 ## Say thanks
 
-If proofcut cut a video for you, you can [buy me a coffee on Ko-fi](https://ko-fi.com/tydude001).
+If proofcut cut a video for you, you can [sponsor me on GitHub](https://github.com/sponsors/tydude001) or [buy me a coffee on Ko-fi](https://ko-fi.com/tydude001).

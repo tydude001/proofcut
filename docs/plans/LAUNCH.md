@@ -377,9 +377,8 @@ it does not, the README's first screen is a dead link on launch day.
    queue. **The file alone draws no button**: GitHub parsed it (GraphQL
    `fundingLinks` answered `KO_FI`) and the page showed nothing until
    Settings → General → Features → **Sponsorships** was ticked.
-   When Sponsors approves, the line becomes `github: tydude001` —
-   a swap, keeping one platform. Never name `github:` before approval; the
-   button would open a sponsor page that does not exist.
+   Sponsors was approved and `github: tydude001`
+   added beside `ko_fi` on 2026-12-08: Tyler chose to keep both.
 9. **Open and pin the Mac test issue**, and create the `mac-test` label the
    issue form applies, so reports can be found by it — the repo has only
    GitHub's defaults. Step 2's stranger arrives from here on, so this is the same
