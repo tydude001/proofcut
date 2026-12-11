@@ -14,7 +14,7 @@ that the same brief, cut by an agent, comes out as A. Sources:
   and on the look, made the same day. Their citations are carried into the
   steps below.
 
-Status lives **only** in the wiki's Open items table (`proofcut-native-b`).
+The tracking row `proofcut-native-b` closed 2026-10-07 (wiki log-archive.md).
 This file never carries a status header. When a step ships, HISTORY.md gets a
 named section and the step here gains a "Shipped — see HISTORY.md § …" pointer.
 

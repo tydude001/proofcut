@@ -4,7 +4,7 @@ Provenance: 2026-09-17, during B4. Tyler said "the test suite takes so long"
 while the full run he was waiting on sat at 92%, and
 asked for a plan to try another time. The only thing measured so far is the
 suite's total time.
-Status lives in the wiki's Open items table (`proofcut-suite-speed`).
+The tracking row `proofcut-suite-speed` has since been removed from the wiki's Open items.
 
 ## What is known
 

@@ -1,9 +1,8 @@
 # The rename: lucid → proofcut
 
 Written 2026-09-13, the evening the repo went public, for a fresh session to
-work through. Status lives **only** in the wiki's Open items table
-(`wiki/README.md`, id `lucid-rename`); this document never carries a status
-header. When a step ships, HISTORY.md gets a named section and the step here
+work through. The `lucid-rename` row closed 2026-09-14 (wiki log-archive.md); this
+document never carries a status header. When a step ships, HISTORY.md gets a named section and the step here
 gains a one-line "Shipped — see HISTORY.md § <name>".
 
 ## Why, and why now
@@ -479,7 +478,7 @@ time, correctly):
   the candidates and why each fell), what changed, what each verification
   printed, what Tyler's hand did and read back.
 - Wiki: `projects.md`'s row (name, URL, tagline); `README.md`'s Open items —
-  the `lucid-rename` row closes, the other `lucid-*` rows keep their ids and
+  the `lucid-rename` row closes (it did, 2026-09-14), the other `lucid-*` rows keep their ids and
   get the new name in their text; `git-server.md`'s mirror row;
   `tooling.md` wherever it quotes a `LUCID_*` variable or a command;
   `decisions.md` gets the decision and its reasoning in one entry;
